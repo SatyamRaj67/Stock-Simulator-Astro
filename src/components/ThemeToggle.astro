@@ -1,0 +1,27 @@
+---
+import { Sun, Moon } from "@lucide/astro";
+---
+
+<button
+  id="theme_toggle"
+  aria-label="Theme Toggle"
+>
+  <Sun />
+  <Moon />
+</button>
+
+<script>
+    import { themeStore, getCurrentTheme } from "../stores/theme";
+
+    const themeToggle = document.getElementById("theme_toggle") as HTMLButtonElement;
+
+    if (!themeToggle){
+        throw new Error("Theme toggle button not found");
+    }
+
+    themeToggle.addEventListener("click", () => {
+        const currentTheme = getCurrentTheme();
+        const newTheme = currentTheme === "light" ? "dark" : "light";
+        themeStore.set(newTheme);
+    });
+</script>
